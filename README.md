@@ -6,6 +6,7 @@
 
 - **體能快照**：即時顯示 CTL、ATL、TSB 趨勢，對照目標進度
 - **單次騎乘 Review**：分析 power curve、功率區間、疲勞分析，並與 all-time PR 及年度最佳比對
+- **結構訓練 Review**：對照原定課表計畫，逐組分析執行狀況（功率、心率、踏頻趨勢），並與 all-time PR 及年度最佳比對
 - **週訓練分析**：彙整週期總覽、強度分佈、目標進度評估與下週建議
 - **課表規劃**：依當前體能與目標自動排課，確認後直接寫入 intervals.icu 行事曆
 - **資料同步**：從 intervals.icu 下載歷史活動與體能數據，儲存為本地 JSON
@@ -75,6 +76,7 @@ python fetch.py --all  # 重新同步全部歷史
 | `/fitness` | 顯示體能快照：CTL、ATL、TSB 趨勢與目標進度 |
 | `/plan [週數或月份]` | 規劃課表並建立至 intervals.icu（確認後才寫入） |
 | `/review-ride [YYYY-MM]` | 選擇單次騎乘進行詳細 review，含 power curve 與 PR 比對 |
+| `/review-workout [YYYY-MM]` | 選擇結構訓練進行 review，對照原定課表計畫並逐組分析 |
 | `/weekly-review [參數]` | 分析整週或整月訓練，含目標進度評估與下週建議 |
 
 `/weekly-review` 參數範例：`week`、`month`、`2026-06`、`2026-W27`
@@ -88,8 +90,9 @@ cycling/
 ├── .env.example          # 環境變數範本（複製為 .env 並填入憑證）
 │
 ├── coach/
-│   ├── review_rules.md         # 單次騎乘評估規則
-│   └── weekly_review_rules.md  # 週訓練評估規則
+│   ├── review_rules.md          # 單次騎乘評估規則
+│   ├── workout_review_rules.md  # 結構訓練評估規則
+│   └── weekly_review_rules.md   # 週訓練評估規則
 │
 ├── intervals/
 │   ├── client.py         # intervals.icu API 客戶端
@@ -102,6 +105,7 @@ cycling/
 │   ├── fitness.md           # 體能狀態快照
 │   ├── plan.md              # 課表規劃
 │   ├── review-ride.md       # 單次騎乘 review
+│   ├── review-workout.md    # 結構訓練 review
 │   └── weekly-review.md     # 週訓練分析
 │
 ├── goals.md              # 訓練目標（由 /rider-setup 產生，不納入版控）
